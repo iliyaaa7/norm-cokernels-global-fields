@@ -1,0 +1,78 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={From the idèle class norm index to infinitely many nonsplit places},pdfauthor={Iliya Ravesh}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\norm}[1]{N_{#1}}
+\newcommand{\Fp}{\mathbf F_{\ell}}
+\title{From the id\`ele class norm index to infinitely many nonsplit places}
+\author{Iliya Ravesh}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a direct deduction from the class field norm theorem of the infinitude of the divisor, id\`ele, and field norm cokernels for a nontrivial finite Galois extension of global function fields. The main step shows that a finite exception set for complete splitting would force the id\`ele class norm to be surjective, by openness of local norms and weak approximation. For each prime dividing the Galois degree, we obtain infinitely many places at which all residue degrees are divisible by that prime. The argument answers MathOverflow question 507309 about an approach avoiding Chebotarev's theorem.
+\end{abstract}
+
+\section{Statement}
+
+For a global function field $K$, let $I_K$ denote its id\`ele group, $C_K=I_K/K^\times$ its id\`ele class group, and $D_K$ its divisor group. Write $N$ for the corresponding norm in each group. The infinitude of the divisor and field norm cokernels is cited in the original question \cite{mo}. The question asks whether the infinitude can be deduced directly from class field theory. The class field norm theorem identifies $C_F/N(C_E)$ with $\Gal(E/F)$ for a finite abelian extension $E/F$ \cite{neukirch}.
+
+\begin{theorem}\label{thm:main}
+Let $L/K$ be a nontrivial finite Galois extension of global function fields. For every prime $\ell$ dividing $[L:K]$, there are infinitely many unramified places $v$ of $K$ such that $\ell$ divides $f(u/v)$ for every place $u$ of $L$ above $v$. Consequently, each of
+\[
+ D_K/N(D_L),\qquad I_K/N(I_L),\qquad K^\times/N(L^\times)
+\]
+has an elementary abelian $\ell$-quotient of infinite dimension over $\Fp$. These conclusions follow from the abelian class field norm theorem and weak approximation.
+\end{theorem}
+
+\section{The local norm and the id\`ele class index}
+
+\begin{lemma}\label{lem:open}
+If $B/A$ is a finite separable extension of nonarchimedean local fields, the image of $\norm{B/A}\colon B^\times\to A^\times$ is open.
+\end{lemma}
+\begin{proof}
+By nondegeneracy of the trace pairing there is $y\in B$ such that $c=\Tr_{B/A}(y)\ne 0$. Put $p(T)=\norm{B/A}(1+Ty)\in A[T]$. Then $p(0)=1$ and $p'(0)=c$, since the derivative of the determinant at the identity is the trace. Choose $d\in A^\times$ of sufficiently large positive valuation. The polynomial $(p(dT)-1)/(dc)$ has integral coefficients and reduces to $T$ modulo the maximal ideal. Hence, for every $s\in\mathcal O_A$, Hensel's lemma gives $t\in\mathcal O_A$ with $p(dt)=1+dcs$. We may choose $d$ so that $1+dt y$ is a unit of $B$ throughout this ball. The norm image contains $1+dc\mathcal O_A$, an open neighborhood of $1$, and is a subgroup.
+\end{proof}
+
+\begin{lemma}\label{lem:local-global}
+Suppose $E/F$ is a finite separable extension of global function fields in which all but finitely many places of $F$ split completely. Then
+\[
+ I_F=F^\times\norm{E/F}(I_E),\qquad
+ C_F=\norm{E/F}(C_E).
+\]
+\end{lemma}
+\begin{proof}
+Let $S$ contain the finitely many places that do not split completely. For $v\in S$, let $U_v$ be the image of the norm from $\prod_{w\mid v} E_w^\times$ in $F_v^\times$. It is an open subgroup by Lemma~\ref{lem:open}, since it contains the norm image from any one factor. Given $a=(a_v)\in I_F$, weak approximation yields $b\in F^\times$ with $b\in a_vU_v$ for all $v\in S$. Thus $a_v/b$ is a local norm at these places. For $v\notin S$, each factor is isomorphic to $F_v$, so we may lift $a_v/b$ by using it in one factor and $1$ in the others. At almost every $v$ this lift consists of units. These choices, together with local norm lifts at the finitely many places of $S$, define an id\`ele of $E$ with norm $a/b$. Passing to id\`ele classes gives the second equality.
+\end{proof}
+
+If $E/F$ is cyclic of prime degree $\ell$, the class field norm theorem gives $[C_F:\norm{E/F}(C_E)]=\ell$. By Lemma~\ref{lem:local-global}, infinitely many places of $F$ fail to split completely. Discarding the finitely many ramified places leaves infinitely many inert places. This step uses the nontriviality of the norm cokernel and the topology of the local norms.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+By Cauchy's theorem, $\Gal(L/K)$ has a subgroup $H$ of order $\ell$. Put $F=L^H$, so $L/F$ is cyclic of degree $\ell$. By the preceding argument, $L/F$ has infinitely many inert places $w$ of $F$. Exclude the places above ramified places of $L/K$. Let $v$ be the restriction of $w$ to $K$, and take $u$ of $L$ above $w$. The tower rule gives
+\[
+ f(u/v)=f(u/w)f(w/v)=\ell f(w/v).
+\]
+Because $L/K$ is Galois, the residue degree above $v$ is the same at all places above it. The restrictions $v$ form an infinite set $T$, since a place of $K$ has only finitely many extensions to $F$.
+
+For every $v\in T$, the coefficient at $v$ of a divisor norm and the valuation at $v$ of an id\`ele norm are divisible by $\ell$. Indeed, both coefficients are sums of valuations or divisor coefficients above $v$, weighted by the corresponding residue degrees. Coordinate reduction modulo $\ell$ therefore induces surjections from $D_K/N(D_L)$ and $I_K/N(I_L)$ onto $\bigoplus_{v\in T}\Fp$. Finite support is automatic, and every finitely supported tuple is realized by a divisor or an id\`ele.
+
+The same valuation formula holds for the field norm. Choose distinct $v_1,v_2,\ldots$ in $T$. Weak approximation supplies $b_i\in K^\times$ such that $\ord_{v_i}(b_i)=1$ and $\ord_{v_j}(b_i)=0$ for $j<i$. The reductions of their valuation vectors are linearly independent. In a nonzero finite relation, testing the coordinate indexed by the least index with nonzero coefficient leaves just that coefficient. The valuation image of $K^\times/N(L^\times)$ is therefore an infinite-dimensional subspace of $\bigoplus_{v\in T}\Fp$. This proves the theorem.
+
+\section{Formal verification and AI disclosure}
+
+The accompanying Lean 4 code verifies the local-to-global argument from density of the principal map on finite products and openness of the local norm subgroups. It also checks the finite-fiber transfer of residue-degree divisibility and the infinite-quotient argument from coordinate approximation. Lean 4.33.1 reports only propositional extensionality, classical choice, and quotient soundness for the five accompanying declarations. The arithmetic interpretation, local-field norm openness, and the class field norm theorem are supplied in the mathematical proof or taken from the cited literature. OpenAI Codex assisted in developing the proof, writing the Lean formalization, and drafting this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{mo} \emph{Which norm cokernels for global fields are infinite?}, MathOverflow question 507309, 2026. \url{https://mathoverflow.net/questions/507309}.
+\bibitem{neukirch} J. Neukirch, \emph{Algebraic Number Theory}, translated by N. Schappacher, Springer, 1999, Chapter VI.
+\end{thebibliography}
+\end{document}
